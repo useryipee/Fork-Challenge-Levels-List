@@ -3,45 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#000000">
 <title>Fork Challenge Levels List</title>
 <style>
-  :root { color-scheme: dark; --bg:#000; --panel:#0b0b0b; --line:#303030; --muted:#aaa; --accent:#8cc8ff; }
-  * { box-sizing:border-box; }
-  body { margin:0; min-height:100vh; background:var(--bg); color:#eee; font:16px/1.5 Verdana,Geneva,sans-serif; }
-  header { display:flex; align-items:center; justify-content:center; gap:12px; padding:16px; border-bottom:1px solid var(--line); }
-  header img { width:48px; height:48px; object-fit:contain; }
-  h1 { font-size:1.3rem; text-align:center; }
-  main { display:grid; grid-template-columns:minmax(220px,300px) minmax(0,1fr); gap:24px; max-width:1200px; margin:0 auto; padding:24px 16px; align-items:start; }
-  nav { border:1px solid var(--line); max-height:75vh; overflow-y:auto; background:var(--panel); }
-  nav button { display:block; width:100%; text-align:left; background:none; color:inherit; font:inherit; border:0; border-bottom:1px solid #222; padding:11px 12px; cursor:pointer; overflow-wrap:anywhere; }
-  nav button:hover, nav button:focus-visible { background:#191919; outline:2px solid var(--accent); outline-offset:-2px; }
-  nav button[aria-current="true"] { background:#fff; color:#000; font-weight:bold; }
-  article { border:1px solid var(--line); background:var(--panel); padding:24px; min-width:0; text-align:center; overflow-wrap:anywhere; }
-  article h2 { font-size:1.6rem; margin-bottom:4px; }
-  .by { color:var(--muted); margin-bottom:20px; }
-  .video { width:100%; aspect-ratio:16/9; border:1px solid var(--line); background:#050505; display:flex; align-items:center; justify-content:center; color:#aaa; overflow:hidden; }
-  .video iframe, .video video { width:100%; height:100%; border:0; display:block; background:#000; }
-  .video-message { padding:20px; }
-  .details { display:grid; gap:10px; margin-top:18px; text-align:left; }
-  .details p { margin:0; }
-  a { color:var(--accent); overflow-wrap:anywhere; }
-  .open-link { display:inline-block; margin-top:10px; }
-  .progress-section { margin-top:28px; padding-top:20px; border-top:1px solid var(--line); text-align:left; }
-  .progress-section h3 { font-size:1.15rem; margin:0 0 5px; }
-  .progress-note { color:var(--muted); font-size:.88rem; margin:0 0 14px; }
-  .progress-list { display:grid; gap:9px; }
-  .progress-entry { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 13px; border:1px solid #292929; background:#080808; }
-  .progress-player { min-width:0; overflow-wrap:anywhere; }
-  .progress-status { flex:none; color:var(--accent); font-weight:bold; text-align:right; }
-  .empty-progress { color:var(--muted); padding:12px; border:1px dashed #333; }
-  @media (max-width:700px) {
-    main { grid-template-columns:1fr; gap:16px; padding:16px 10px; }
-    nav { max-height:35vh; }
-    article { padding:16px; }
-    h1 { font-size:1.1rem; }
-    .progress-entry { align-items:flex-start; }
-  }
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000; color: #eee; font: 16px/1.5 Verdana, Geneva, sans-serif; }
+  header { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 16px; border-bottom: 1px solid #333; }
+  header img { width: 48px; height: 48px; }
+  h1 { font-size: 1.3rem; }
+  main { display: grid; grid-template-columns: 300px 1fr; gap: 24px; max-width: 1100px; margin: 0 auto; padding: 24px 16px; align-items: start; }
+  nav { border: 1px solid #333; max-height: 75vh; overflow-y: auto; }
+  nav button { display: block; width: 100%; text-align: left; background: none; color: inherit; font: inherit; border: 0; border-bottom: 1px solid #222; padding: 10px 12px; cursor: pointer; }
+  nav button:hover { background: #151515; }
+  nav button[aria-current="true"] { background: #fff; color: #000; font-weight: bold; }
+  article { border: 1px solid #333; padding: 24px; min-width: 0; text-align: center; overflow-wrap: anywhere; }
+  article h2 { font-size: 1.6rem; }
+  .by { color: #aaa; margin-bottom: 20px; }
+  .video { aspect-ratio: 16 / 9; border: 1px solid #333; display: flex; align-items: center; justify-content: center; color: #888; }
+  iframe { width: 100%; height: 100%; border: 0; }
+  .info { margin-top: 20px; }
+  a { color: #8cc8ff; }
+  @media (max-width: 700px) { main { grid-template-columns: 1fr; } nav { max-height: 35vh; } }
 </style>
 </head>
 <body>
@@ -49,200 +31,110 @@
   <img id="icon" alt="Fork's icon" hidden>
   <h1>Fork Challenge Levels List</h1>
 </header>
-
 <main>
-  <nav id="list" aria-label="Challenge levels"></nav>
-  <article id="level" aria-live="polite"></article>
+  <nav id="list"></nav>
+  <article id="level"></article>
 </main>
 
 <script>
+
 const ICON = "data:image/png;base64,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";
 
 const LEVELS = [
   {
-    name: "League of Legends",
-    creator: "Riot Games",
-    id: "Riot Games",
-    song: "https://www.newgrounds.com/audio/listen/495064",
-    video: "https://www.youtube.com/watch?v=p4QG59y6FGE",
-    progress: [
-      // { player: "PlayerName", percent: 100 },
-      // { player: "AnotherPlayer", percent: 76 }
+    name: "plasticfork challen",
+    creator: "valenKXd",
+    id: "153332016",
+    song: "https://www.newgrounds.com/audio/listen/482872",
+    video: "",
+    victors: [
+      { name: "Plasticfork", link: "https://www.twitch.tv/videos/2971898645" },
     ]
   },
   {
-    name: "Example Level Two",
-    creator: "Someone",
-    id: "1234567899",
-    song: "",
-    video: "",
-    progress: []
-  }
+    name: "Spork",
+    creator: "useryipee",
+    id: "154773874",
+    song: "https://www.newgrounds.com/audio/listen/1662587",
+    video: "https://medal.tv/games/geometry-dash/clips/1C26Ji44Ekc9VWY-BDX?invite=cr-MSxvSDcsODc3MjAyMTU3",
+    victors: [
+      { name: "Plasticfork", link: "https://www.twitch.tv/plasticfork24/clip/EagerAdorableOryxBlargNaut-xKpdrsIU34ROQSvb" },
+    ]
+  },
 ];
+
+// ===== No need to edit below this line =====
+if (ICON) {
+  const img = document.getElementById("icon");
+  img.src = ICON;
+  img.hidden = false;
+}
 
 const list = document.getElementById("list");
 const page = document.getElementById("level");
-const icon = document.getElementById("icon");
-
-if (ICON.trim()) {
-  icon.src = ICON.trim();
-  icon.hidden = false;
-  icon.addEventListener("error", () => { icon.hidden = true; });
-}
 
 function add(parent, tag, text, className) {
-  const element = document.createElement(tag);
-  if (text !== undefined && text !== null) element.textContent = String(text);
-  if (className) element.className = className;
-  parent.appendChild(element);
-  return element;
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (className) el.className = className;
+  parent.appendChild(el);
+  return el;
 }
 
-function safeUrl(value) {
-  if (typeof value !== "string" || !value.trim()) return null;
-  try {
-    const url = new URL(value.trim(), window.location.href);
-    if (url.protocol !== "https:" && url.protocol !== "http:") return null;
-    return url;
-  } catch {
-    return null;
-  }
-}
-
-function addLink(parent, url, text, className) {
-  const link = add(parent, "a", text, className);
-  link.href = url.href;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  return link;
-}
-
-function getEmbedUrl(url) {
-  const host = url.hostname.replace(/^www\./, "").toLowerCase();
-  let match;
-
-  if (host === "youtu.be") {
-    const id = url.pathname.split("/").filter(Boolean)[0];
-    if (id) return "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id);
-  }
-
-  if (["youtube.com", "m.youtube.com", "music.youtube.com"].includes(host)) {
-    match = url.pathname.match(/^\/(?:shorts|live|embed)\/([\w-]+)/);
-    const id = url.searchParams.get("v") || (match && match[1]);
-    if (id) return "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id);
-  }
-
-  if (host === "vimeo.com" || host === "player.vimeo.com") {
-    match = url.pathname.match(/\/(?:video\/)?(\d+)/);
-    if (match) return "https://player.vimeo.com/video/" + match[1];
-  }
-
-  return null;
-}
-
-function isDirectVideo(url) {
-  return /\.(mp4|webm|ogg|mov|m4v)$/i.test(url.pathname);
-}
-
-function showVideo(container, rawValue) {
-  const url = safeUrl(rawValue);
-
-  if (!url) {
-    add(container, "div", rawValue ? "That verification link is not a valid HTTP or HTTPS URL." : "No verification video has been added.", "video-message");
-    return;
-  }
-
-  if (isDirectVideo(url)) {
-    const video = add(container, "video");
-    video.controls = true;
-    video.playsInline = true;
-    video.preload = "metadata";
-    video.src = url.href;
-    video.addEventListener("error", () => {
-      container.replaceChildren();
-      add(container, "div", "This video file could not be played here. The host may not allow direct playback.", "video-message");
-      addLink(container, url, "Open verification video");
-    }, { once:true });
-    return;
-  }
-
-  const embedUrl = getEmbedUrl(url);
-  const frame = add(container, "iframe");
-  frame.src = embedUrl || url.href;
-  frame.title = "Level verification video";
-  frame.loading = "lazy";
-  frame.referrerPolicy = "strict-origin-when-cross-origin";
-  frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
-  frame.allowFullscreen = true;
-
-  addLink(container.parentElement, url, "If the video does not appear, open the verification in a new tab.", "open-link");
-}
-
-function showProgress(parent, progress) {
-  const section = add(parent, "section", "", "progress-section");
-  add(section, "h3", "Players' Progress");
-  add(section, "p", "Players who have beaten this level or achieved a progress percentage.", "progress-note");
-
-  const entries = Array.isArray(progress) ? progress : [];
-  if (!entries.length) {
-    add(section, "div", "No player progress has been added yet.", "empty-progress");
-    return;
-  }
-
-  const list = add(section, "div", "", "progress-list");
-  entries.forEach((entry) => {
-    if (!entry || typeof entry.player !== "string") return;
-    const row = add(list, "div", "", "progress-entry");
-    add(row, "span", entry.player, "progress-player");
-
-    const percent = Number(entry.percent);
-    let label = "No percentage";
-    if (Number.isFinite(percent)) {
-      const safePercent = Math.max(0, Math.min(100, percent));
-      label = safePercent >= 100 ? "BEATEN" : Math.round(safePercent) + "%";
-    }
-    add(row, "span", label, "progress-status");
-  });
-
-  if (!list.children.length) add(section, "div", "No valid player progress entries.", "empty-progress");
+function addLink(parent, url, text) {
+  const a = add(parent, "a", text);
+  a.href = url;
+  a.target = "_blank";
+  a.rel = "noopener";
 }
 
 function show(index) {
   const level = LEVELS[index];
-  if (!level) return;
-
-  [...list.children].forEach((button, i) => {
-    button.setAttribute("aria-current", i === index ? "true" : "false");
-  });
-
+  [...list.children].forEach((b, i) => b.setAttribute("aria-current", i === index));
   page.replaceChildren();
-  add(page, "h2", "#" + (index + 1) + " " + (level.name || "Untitled level"));
-  add(page, "p", "by " + (level.creator || "Unknown creator"), "by");
+  add(page, "h2", "#" + (index + 1) + " " + level.name);
+  add(page, "p", "by " + level.creator, "by");
 
   const box = add(page, "div", "", "video");
-  if (typeof level.video === "string" && level.video.trim()) showVideo(box, level.video.trim());
-  else add(box, "div", "No verification video", "video-message");
+  const video = (level.video || "").trim();
+  const yt = video.match(/(?:youtu\.be\/|[?&]v=|shorts\/|live\/)([\w-]{11})/);
+  if (!video) {
+    box.textContent = "No verification video";
+  } else if (yt && location.protocol.startsWith("http")) {
+    const frame = add(box, "iframe");
+    frame.src = "https://www.youtube.com/embed/" + yt[1];
+    frame.title = "Verification video";
+    frame.allowFullscreen = true;
+  } else {
+    addLink(box, video, "Watch verification video");
+  }
 
-  const details = add(page, "div", "", "details");
-  add(details, "p", "Level ID: " + (level.id || "Not provided"), "info");
+  if (video && box.querySelector("iframe")) {
+    addLink(add(page, "p"), video, "Open video in a new tab");
+  }
 
-  const songRow = add(details, "p", "Song: ");
-  const songUrl = safeUrl(level.song);
-  if (songUrl) addLink(songRow, songUrl, "Listen to song");
-  else songRow.append("No song link");
+  add(page, "p", "Level ID: " + level.id, "info");
+  const song = add(page, "p", "Song: ");
+  if (level.song) addLink(song, level.song, "Listen on Newgrounds");
+  else song.append("No song link");
 
-  showProgress(page, level.progress);
+  add(page, "h3", "Victors", "info");
+  const victors = level.victors || [];
+  if (!victors.length) add(page, "p", "No victors yet");
+  victors.forEach(v => {
+    const row = add(page, "p");
+    if (v.link) addLink(row, v.link, v.name);
+    else row.textContent = v.name;
+  });
 }
 
-LEVELS.forEach((level, index) => {
-  const button = add(list, "button", "#" + (index + 1) + "  " + (level.name || "Untitled level"));
-  button.type = "button";
-  button.setAttribute("aria-current", "false");
-  button.addEventListener("click", () => show(index));
+LEVELS.forEach((level, i) => {
+  const button = add(list, "button", "#" + (i + 1) + "  " + level.name);
+  button.onclick = () => show(i);
 });
 
 if (LEVELS.length) show(0);
-else add(page, "p", "No levels have been added yet.");
+else page.textContent = "No levels yet";
 </script>
 </body>
 </html>
